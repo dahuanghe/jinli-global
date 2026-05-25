@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jinli Chemical – Global Chemical Raw Material Supplier</title>
+  <meta name="description" content="Jiaxing Jinli Chemical Co., Ltd. – ISO-certified manufacturer and supplier of chemical raw materials since 2002. Blowing agents, plasticizers, intermediates and more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy:   #0d1f35;
+      --teal:   #1a6b72;
+      --gold:   #c8a84b;
+      --light:  #f4f1eb;
+      --white:  #ffffff;
+      --muted:  #6b7280;
+      --border: rgba(200,168,75,0.25);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--light);
+      color: var(--navy);
+      overflow-x: hidden;
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 48px;
+      background: rgba(13,31,53,0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      display: flex; align-items: center; gap: 12px;
+      text-decoration: none;
+    }
+    .logo-mark {
+      width: 38px; height: 38px;
+      background: var(--gold);
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600; font-size: 18px;
+      color: var(--navy); letter-spacing: -0.5px;
+    }
+    .logo-text { color: var(--white); }
+    .logo-text strong {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px; font-weight: 600; letter-spacing: 0.5px;
+      line-height: 1.1;
+    }
+    .logo-text span {
+      font-size: 10px; font-weight: 300;
+      color: rgba(255,255,255,0.55); letter-spacing: 2px; text-transform: uppercase;
+    }
+    .header-cta {
+      display: flex; align-items: center; gap: 10px;
+    }
+    .btn-outline {
+      padding: 8px 20px; border: 1px solid var(--gold); border-radius: 4px;
+      color: var(--gold); font-size: 13px; font-weight: 500; text-decoration: none;
+      transition: all 0.25s;
+    }
+    .btn-outline:hover { background: var(--gold); color: var(--navy); }
+    .btn-solid {
+      padding: 8px 20px; background: var(--teal); border-radius: 4px;
+      color: var(--white); font-size: 13px; font-weight: 500; text-decoration: none;
+      transition: background 0.25s;
+    }
+    .btn-solid:hover { background: #145960; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background:
+        linear-gradient(160deg, rgba(13,31,53,0.90) 0%, rgba(26,107,114,0.75) 100%),
+        url('https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?w=1600&q=80') center/cover no-repeat;
+      display: flex; align-items: center;
+      padding: 120px 48px 80px;
+      position: relative; overflow: hidden;
+    }
+    .hero::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0; height: 80px;
+      background: linear-gradient(to bottom, transparent, var(--light));
+    }
+    .hero-inner { max-width: 680px; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border: 1px solid var(--gold);
+      border-radius: 100px; margin-bottom: 28px;
+      color: var(--gold); font-size: 11px; font-weight: 500; letter-spacing: 2px;
+      text-transform: uppercase;
+      animation: fadeUp 0.6s ease both;
+    }
+    .hero-badge::before {
+      content: ''; width: 6px; height: 6px; border-radius: 50%;
+      background: var(--gold); flex-shrink: 0;
+    }
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.6rem, 5vw, 4rem);
+      font-weight: 500; color: var(--white); line-height: 1.15;
+      margin-bottom: 22px;
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+    h1 em { color: var(--gold); font-style: normal; }
+    .hero-sub {
+      font-size: 16px; font-weight: 300; color: rgba(255,255,255,0.78);
+      line-height: 1.7; max-width: 540px; margin-bottom: 36px;
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+    .hero-actions {
+      display: flex; gap: 14px; flex-wrap: wrap;
+      animation: fadeUp 0.6s 0.3s ease both;
+    }
+    .btn-hero-primary {
+      padding: 14px 32px; background: var(--gold); border-radius: 4px;
+      color: var(--navy); font-weight: 500; font-size: 14px; text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .btn-hero-primary:hover { opacity: 0.88; }
+    .btn-hero-ghost {
+      padding: 14px 32px; border: 1px solid rgba(255,255,255,0.4); border-radius: 4px;
+      color: var(--white); font-weight: 400; font-size: 14px; text-decoration: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-hero-ghost:hover { border-color: white; background: rgba(255,255,255,0.08); }
+
+    /* ── STATS ── */
+    .stats {
+      background: var(--navy);
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--border);
+    }
+    .stat {
+      padding: 32px 24px; text-align: center;
+      border-right: 1px solid var(--border);
+    }
+    .stat:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem; font-weight: 600; color: var(--gold);
+      line-height: 1; margin-bottom: 6px;
+    }
+    .stat-label { font-size: 12px; color: rgba(255,255,255,0.5); letter-spacing: 1px; text-transform: uppercase; }
+
+    /* ── SECTION COMMON ── */
+    section { padding: 96px 48px; }
+    .section-tag {
+      font-size: 11px; font-weight: 500; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--teal); margin-bottom: 12px;
+    }
+    h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 500;
+      color: var(--navy); line-height: 1.2; margin-bottom: 16px;
+    }
+    .lead {
+      font-size: 15px; font-weight: 300; color: var(--muted); line-height: 1.8;
+      max-width: 600px;
+    }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 64px;
+      align-items: center; max-width: 1100px; margin: 0 auto;
+    }
+    .about-visual {
+      position: relative; border-radius: 8px; overflow: hidden;
+      aspect-ratio: 4/3;
+      background:
+        linear-gradient(135deg, var(--teal), var(--navy)),
+        url('https://images.unsplash.com/photo-1563213126-a4273aed2016?w=800&q=80') center/cover;
+      background-blend-mode: multiply;
+    }
+    .about-visual-overlay {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 32px;
+      background: linear-gradient(to top, rgba(13,31,53,0.85), transparent);
+    }
+    .cert-badges { display: flex; gap: 8px; flex-wrap: wrap; }
+    .cert-badge {
+      padding: 5px 12px; border: 1px solid var(--gold); border-radius: 100px;
+      font-size: 11px; color: var(--gold); letter-spacing: 1px;
+    }
+    .about-content { padding: 16px 0; }
+    .about-content p {
+      font-size: 15px; line-height: 1.85; color: #374151; margin-bottom: 20px;
+    }
+    .about-link {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: var(--teal); font-size: 14px; font-weight: 500; text-decoration: none;
+      border-bottom: 1px solid var(--teal); padding-bottom: 2px;
+      transition: gap 0.2s;
+    }
+    .about-link:hover { gap: 12px; }
+
+    /* ── PRODUCTS ── */
+    .products { background: var(--navy); }
+    .products h2 { color: var(--white); }
+    .products .lead { color: rgba(255,255,255,0.55); }
+    .products-header { max-width: 1100px; margin: 0 auto 48px; }
+    .products-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1px; max-width: 1100px; margin: 0 auto;
+      border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
+    }
+    .product-card {
+      padding: 32px 28px;
+      background: rgba(255,255,255,0.03);
+      transition: background 0.25s;
+      cursor: default;
+    }
+    .product-card:hover { background: rgba(200,168,75,0.07); }
+    .product-icon {
+      width: 44px; height: 44px; border-radius: 8px;
+      background: rgba(200,168,75,0.12);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 18px; font-size: 20px;
+    }
+    .product-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem; font-weight: 500; color: var(--white); margin-bottom: 8px;
+    }
+    .product-card p { font-size: 13px; color: rgba(255,255,255,0.45); line-height: 1.7; }
+
+    /* ── WHY JINLI ── */
+    .why-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 64px;
+      max-width: 1100px; margin: 0 auto; align-items: start;
+    }
+    .why-left h2 { margin-bottom: 20px; }
+    .why-features { display: flex; flex-direction: column; gap: 24px; margin-top: 40px; }
+    .feature {
+      display: flex; gap: 18px; align-items: flex-start;
+      padding: 24px; background: white; border-radius: 8px;
+      border: 1px solid rgba(13,31,53,0.08);
+      box-shadow: 0 2px 12px rgba(13,31,53,0.05);
+      transition: box-shadow 0.25s;
+    }
+    .feature:hover { box-shadow: 0 6px 24px rgba(13,31,53,0.1); }
+    .feature-icon {
+      width: 42px; height: 42px; border-radius: 8px; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--teal), var(--navy));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+    }
+    .feature h4 {
+      font-size: 15px; font-weight: 500; color: var(--navy); margin-bottom: 6px;
+    }
+    .feature p { font-size: 13px; color: var(--muted); line-height: 1.65; }
+
+    /* ── CONTACT ── */
+    .contact { background: var(--navy); }
+    .contact-inner {
+      max-width: 680px; margin: 0 auto; text-align: center;
+    }
+    .contact h2 { color: var(--white); margin-bottom: 14px; }
+    .contact .lead { margin: 0 auto 40px; color: rgba(255,255,255,0.55); }
+    .contact-card {
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+      border-radius: 12px; padding: 40px 48px;
+    }
+    .contact-row {
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+      margin-bottom: 20px;
+    }
+    .contact-row:last-child { margin-bottom: 0; }
+    .contact-icon {
+      width: 36px; height: 36px; border-radius: 6px;
+      background: rgba(200,168,75,0.15);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; flex-shrink: 0;
+    }
+    .contact-label { font-size: 11px; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 1.5px; }
+    .contact-value {
+      font-size: 15px; font-weight: 400; color: var(--white); text-decoration: none;
+      transition: color 0.2s;
+    }
+    .contact-value:hover { color: var(--gold); }
+    .divider {
+      height: 1px; background: var(--border); margin: 20px 0;
+    }
+    .contact-note {
+      font-size: 13px; color: rgba(255,255,255,0.35); line-height: 1.7;
+      margin-top: 24px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #080f1b;
+      padding: 32px 48px;
+      display: flex; align-items: center; justify-content: space-between;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    footer p { font-size: 12px; color: rgba(255,255,255,0.3); }
+    footer a { color: rgba(200,168,75,0.7); text-decoration: none; }
+    footer a:hover { color: var(--gold); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 860px) {
+      header { padding: 16px 24px; }
+      .header-cta .btn-outline { display: none; }
+      .hero { padding: 100px 24px 64px; }
+      section { padding: 64px 24px; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .about-grid, .why-grid { grid-template-columns: 1fr; gap: 36px; }
+      .contact-card { padding: 28px 24px; }
+      footer { flex-direction: column; gap: 10px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <a class="logo" href="#">
+    <div class="logo-mark">JL</div>
+    <div class="logo-text">
+      <strong>Jinli Chemical</strong>
+      <span>Global Division</span>
+    </div>
+  </a>
+  <div class="header-cta">
+    <a class="btn-outline" href="https://en.jinlichemical.com/product" target="_blank">Our Products</a>
+    <a class="btn-solid" href="#contact">Contact Us</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">Est. 2002 · ISO 9001 / 14001 / 45001 Certified</div>
+    <h1>Reliable <em>Chemical</em><br>Raw Materials,<br>Globally Supplied</h1>
+    <p class="hero-sub">
+      Jiaxing Jinli Chemical Co., Ltd. is a manufacturer and supplier of specialty
+      chemical raw materials, serving industrial customers across 30+ countries
+      with consistent quality and on-time delivery.
+    </p>
+    <div class="hero-actions">
+      <a class="btn-hero-primary" href="#contact">Get in Touch</a>
+      <a class="btn-hero-ghost" href="https://en.jinlichemical.com/" target="_blank">Visit Official Website →</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat reveal">
+    <div class="stat-num">2002</div>
+    <div class="stat-label">Year Founded</div>
+  </div>
+  <div class="stat reveal">
+    <div class="stat-num">22K<span style="font-size:1.4rem">㎡</span></div>
+    <div class="stat-label">Production Area</div>
+  </div>
+  <div class="stat reveal">
+    <div class="stat-num">19K<span style="font-size:1.4rem">T</span></div>
+    <div class="stat-label">Annual Output</div>
+  </div>
+  <div class="stat reveal">
+    <div class="stat-num">30<span style="font-size:1.4rem">+</span></div>
+    <div class="stat-label">Countries Served</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-visual">
+      <div class="about-visual-overlay">
+        <div class="cert-badges">
+          <span class="cert-badge">ISO 9001</span>
+          <span class="cert-badge">ISO 14001</span>
+          <span class="cert-badge">ISO 45001</span>
+          <span class="cert-badge">Hi-Tech Enterprise</span>
+        </div>
+      </div>
+    </div>
+    <div class="about-content reveal">
+      <div class="section-tag">About Us</div>
+      <h2>Over 20 Years of Chemical Manufacturing Excellence</h2>
+      <p>
+        Jiaxing Jinli Chemical Co., Ltd. was established in 2002 and is located in the
+        Zhapu Economic Development Park, Jiaxing City, Zhejiang Province — 105 km from
+        Shanghai and 110 km from Hangzhou.
+      </p>
+      <p>
+        Recognized as a national high-tech enterprise, Jinli has built deep
+        industry-university-research partnerships with Zhejiang University of Technology
+        and Jiaxing University, driving continuous innovation in product quality and
+        manufacturing processes.
+      </p>
+      <a class="about-link" href="https://en.jinlichemical.com/about" target="_blank">
+        Full Company Profile <span>→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="products-header reveal">
+    <div class="section-tag" style="color:var(--gold)">Product Portfolio</div>
+    <h2>Specialty Chemicals for Global Industry</h2>
+    <p class="lead">From blowing agents to pharmaceutical intermediates — manufactured to strict international standards.</p>
+  </div>
+  <div class="products-grid">
+    <div class="product-card reveal">
+      <div class="product-icon">🧪</div>
+      <h3>Blowing Agents &amp; Forming Agents</h3>
+      <p>BSH, TSH, OBSH, TSSC and related sulfonyl-based chemical blowing agents for foam applications.</p>
+    </div>
+    <div class="product-card reveal">
+      <div class="product-icon">⚗️</div>
+      <h3>Plasticizer Series</h3>
+      <p>Toluenesulfonamide derivatives and N-substituted sulfonamides for polymer processing and coatings.</p>
+    </div>
+    <div class="product-card reveal">
+      <div class="product-icon">🔬</div>
+      <h3>Intermediates Series</h3>
+      <p>Fine chemical intermediates including anisaldehyde, anisic acid, methyl anisate and benzaldehyde derivatives.</p>
+    </div>
+    <div class="product-card reveal">
+      <div class="product-icon">🛡️</div>
+      <h3>Disinfector Series</h3>
+      <p>Chloramine-B and Chloramine-T for industrial and institutional disinfection applications worldwide.</p>
+    </div>
+    <div class="product-card reveal">
+      <div class="product-icon">🏭</div>
+      <h3>Other Specialty Chemicals</h3>
+      <p>DEHA and additional specialty products for water treatment, antioxidant and industrial applications.</p>
+    </div>
+    <div class="product-card reveal" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;">
+      <p style="color:rgba(255,255,255,0.4);font-size:13px;margin-bottom:16px">View the full product catalogue on our official website</p>
+      <a href="https://en.jinlichemical.com/product" target="_blank"
+         style="padding:10px 22px;border:1px solid var(--gold);border-radius:4px;color:var(--gold);font-size:13px;text-decoration:none;transition:all 0.2s;"
+         onmouseover="this.style.background='var(--gold)';this.style.color='var(--navy)'"
+         onmouseout="this.style.background='transparent';this.style.color='var(--gold)'">
+        Browse All Products →
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY JINLI -->
+<section id="why">
+  <div class="why-grid">
+    <div class="why-left reveal">
+      <div class="section-tag">Why Choose Us</div>
+      <h2>The Supplier Standard Global Buyers Rely On</h2>
+      <p class="lead">
+        We combine the agility of a specialist manufacturer with the reliability
+        and compliance standards demanded by international procurement teams.
+      </p>
+    </div>
+    <div class="why-features">
+      <div class="feature reveal">
+        <div class="feature-icon">✅</div>
+        <div>
+          <h4>Triple ISO Certification</h4>
+          <p>ISO 9001, 14001, and 45001 certified — covering quality, environmental management, and occupational health.</p>
+        </div>
+      </div>
+      <div class="feature reveal">
+        <div class="feature-icon">🚢</div>
+        <div>
+          <h4>Global Logistics Ready</h4>
+          <p>Port of Jiaxing access, experienced in LCL/FCL export documentation, MSDS, and customs compliance for 30+ markets.</p>
+        </div>
+      </div>
+      <div class="feature reveal">
+        <div class="feature-icon">🔬</div>
+        <div>
+          <h4>R&amp;D-Backed Manufacturing</h4>
+          <p>National high-tech enterprise with university partnerships ensuring continuous product and process innovation.</p>
+        </div>
+      </div>
+      <div class="feature reveal">
+        <div class="feature-icon">📦</div>
+        <div>
+          <h4>19,000 T Annual Capacity</h4>
+          <p>Large-scale production capability ensures stable supply and competitive pricing for bulk orders year-round.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="section-tag" style="color:var(--gold)">Contact</div>
+    <h2>Let's Start a Conversation</h2>
+    <p class="lead">
+      Reach out to our global business development team. We respond within
+      one business day and can provide samples, datasheets, and pricing on request.
+    </p>
+    <div class="contact-card reveal">
+      <div class="contact-row">
+        <div class="contact-icon">✉️</div>
+        <div style="text-align:left;">
+          <div class="contact-label">Email</div>
+          <a class="contact-value" href="mailto:contact@jinli-global.com">contact@jinli-global.com</a>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="contact-row">
+        <div class="contact-icon">🌐</div>
+        <div style="text-align:left;">
+          <div class="contact-label">Official Website</div>
+          <a class="contact-value" href="https://en.jinlichemical.com/" target="_blank">en.jinlichemical.com</a>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="contact-row">
+        <div class="contact-icon">📍</div>
+        <div style="text-align:left;">
+          <div class="contact-label">Location</div>
+          <span class="contact-value">Zhapu Economic Development Park, Jiaxing, Zhejiang, China</span>
+        </div>
+      </div>
+      <p class="contact-note">
+        This mailbox is managed by Jinli Chemical's international business development team.<br>
+        All formal agreements and documents are handled via <a href="https://en.jinlichemical.com/contact" target="_blank" style="color:var(--gold)">jinlichemical.com</a>.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Jiaxing Jinli Chemical Co., Ltd. All rights reserved.</p>
+  <p>
+    <a href="https://en.jinlichemical.com/" target="_blank">jinlichemical.com</a>
+    &nbsp;·&nbsp;
+    <a href="https://en.jinlichemical.com/contact" target="_blank">Official Contact</a>
+  </p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 60);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
